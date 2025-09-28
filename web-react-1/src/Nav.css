@@ -1,0 +1,36 @@
+/* Style default untuk link header */
+.header-link {
+    color: #0091ff; /* Warna biru cerah */
+    text-decoration: none;
+    font-weight: normal;
+    transition: color 0.2s ease-in-out;
+}
+
+/* Style saat link header di-hover */
+.header-link:hover {
+    color: #006ee4; /* Warna biru utama */
+}
+
+/* Style saat link header aktif.
+React Router secara otomatis menambahkan class .active */
+.header-link.active {
+    color: #343a40; /* Warna abu-abu gelap */
+    font-weight: bold;
+}
+
+/* Style default untuk link footer */
+.footer-link {
+    color: #6c757d; /* Warna abu-abu standar */
+    text-decoration: none;
+    transition: color 0.2s ease-in-out;
+}
+
+/* Style saat link footer di-hover */
+.footer-link:hover {
+    color: #495057; /* Warna abu-abu lebih gelap */
+}
+
+/* Style saat link footer aktif */
+.footer-link.active {
+    text-decoration: underline; /* Beri garis bawah */
+}

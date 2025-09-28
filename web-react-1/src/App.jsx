@@ -1,7 +1,9 @@
-import { Routes, Route, Link } from "react-router-dom";
+import { Routes, Route, NavLink } from "react-router-dom";
 import Home from "./pages/Home";
 import Team from "./pages/Team";
 import Contact from "./pages/Contact";
+// import Book from "./pages/Book";
+import './Nav.css';
 
 function App() {
   return (
@@ -10,7 +12,7 @@ function App() {
       <div className="container">
         <header className="d-flex flex-wrap align-items-center justify-content-center justify-content-md-between py-3 mb-4 border-bottom">
           <div className="col-md-3 mb-2 mb-md-0">
-            <Link
+            <NavLink
               to="/"
               className="d-inline-flex align-items-center link-body-emphasis text-decoration-none"
             >
@@ -19,29 +21,29 @@ function App() {
                 style={{ color: "#0091ff" }}
               ></i>
               <span className="ms-2 fs-4">Bookstore</span>
-            </Link>
+            </NavLink>
           </div>
 
           <ul className="nav col-12 col-md-auto mb-2 justify-content-center mb-md-0">
             <li>
-              <Link to="/" className="nav-link px-2">
+              <NavLink to="/" className="nav-link px-2 header-link">
                 Home
-              </Link>
+              </NavLink>
             </li>
             <li>
-              <a className="nav-link px-2">
+              <NavLink to="/book" className="nav-link px-2 header-link">
                 Book
-              </a>
+              </NavLink>
             </li>
             <li>
-              <Link to="/team" className="nav-link px-2">
+              <NavLink to="/team" className="nav-link px-2 header-link">
                 Team
-              </Link>
+              </NavLink>
             </li>
             <li>
-              <Link to="/contact" className="nav-link px-2">
+              <NavLink to="/contact" className="nav-link px-2 header-link">
                 Contact
-              </Link>
+              </NavLink>
             </li>
           </ul>
 
@@ -56,9 +58,9 @@ function App() {
         </header>
       </div>
 
-      {/* Routing */}
       <Routes>
         <Route path="/" element={<Home />} />
+        {/* <Route path="/book" element={<Book />} /> */}
         <Route path="/team" element={<Team />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
@@ -68,24 +70,24 @@ function App() {
         <footer className="py-3 my-4">
           <ul className="nav justify-content-center border-bottom pb-3 mb-3">
             <li className="nav-item">
-              <Link to="/" className="nav-link px-2 text-body-secondary">
+              <NavLink to="/" className="nav-link px-2 footer-link">
                 Home
-              </Link>
+              </NavLink>
             </li>
             <li className="nav-item">
-              <a className="nav-link px-2 text-body-secondary">
+              <NavLink to="/book" className="nav-link px-2 footer-link">
                 Book
-              </a>
+              </NavLink>
             </li>
             <li className="nav-item">
-              <Link to="/team" className="nav-link px-2 text-body-secondary">
+              <NavLink to="/team" className="nav-link px-2 footer-link">
                 Team
-              </Link>
+              </NavLink>
             </li>
             <li className="nav-item">
-              <Link to="/contact" className="nav-link px-2 text-body-secondary">
+              <NavLink to="/contact" className="nav-link px-2 footer-link">
                 Contact
-              </Link>
+              </NavLink>
             </li>
           </ul>
           <p className="text-center text-body-secondary">
