@@ -1,4 +1,12 @@
+import { useNavigate } from "react-router-dom";
+import books from '../utils/books';
+import BookCard from '../components/BookCard';
+
 function Home() {
+  const navigate = useNavigate();
+  
+  const top10Books = [...books].sort((a, b) => b.sold - a.sold).slice(0, 10);
+
   return (
     <>
       {/* Heroes */}
@@ -25,8 +33,8 @@ function Home() {
         </div>
       </div>
 
-      {/* Album (Book Section) */}
-      <main id="book">
+      {/* Album (Category Section) */}
+      <main id="category">
         <section className="py-5 text-center container">
           <div className="row py-lg-5">
             <div className="col-lg-6 col-md-8 mx-auto">
@@ -79,34 +87,56 @@ function Home() {
                   image: "https://plus.unsplash.com/premium_photo-1676422355165-d809008b8342?q=80&w=1998&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
                   status: "Diperbarui 2 hari yang lalu",
                 },
-              ].map((book, index) => (
+              ].map((category, index) => (
                   <div className="col" key={index}>
                     <div className="card shadow-sm">
                       <img
-                        src={book.image}
-                        alt={book.title}
+                        src={category.image}
+                        alt={category.title}
                         className="bd-placeholder-img card-img-top"
                         width="100%"
                         height="225"
                       />
                       <div className="card-body">
-                        <h5>{book.title}</h5>
-                        <p className="card-text">{book.desc}</p>
+                        <h5>{category.title}</h5>
+                        <p className="card-text">{category.desc}</p>
                         <div className="d-flex justify-content-between align-items-center">
                           <div className="btn-group">
-                            <button type="button" className="btn btn-sm btn-outline-primary">
+                            <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => navigate(`/book/${category.title.toLowerCase().replace(/\s+/g, '-')}`)}>
                               Lihat
                             </button>
-                            <button type="button" className="btn btn-sm btn-outline-success">
-                              Beli
-                            </button>
                           </div>
-                          <small className="text-body-secondary">{book.status}</small>
+                          <small className="text-body-secondary">{category.status}</small>
                         </div>
                       </div>
                     </div>
                   </div>
                 ))}
+            </div>
+          </div>
+        </div>
+      </main>
+
+      {/* Album (Top 10 Book Section) */}
+      <main id="book">
+        <section className="py-5 text-center container">
+          <div className="row py-lg-5">
+            <div className="col-lg-6 col-md-8 mx-auto">
+              <h1 className="fw-light">Buku Terlaris</h1>
+              <p className="lead text-body-secondary">
+                10 buku paling populer pilihan pembaca. Dapatkan buku
+                favoritmu sekarang juga!
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <div className="album py-5 bg-body-tertiary">
+          <div className="container">
+            <div className="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3">
+              {top10Books.map((book) => (
+                <BookCard key={book.id} book={book} />
+              ))}
             </div>
           </div>
         </div>

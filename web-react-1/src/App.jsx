@@ -2,7 +2,9 @@ import { Routes, Route, NavLink } from "react-router-dom";
 import Home from "./pages/Home";
 import Team from "./pages/Team";
 import Contact from "./pages/Contact";
-// import Book from "./pages/Book";
+import Book from "./pages/Book";
+import CategoryPage from "./pages/CategoryPage";
+import ScrollToTop from "./utils/ScrollToTop";
 import './Nav.css';
 
 function App() {
@@ -58,9 +60,12 @@ function App() {
         </header>
       </div>
 
+      <ScrollToTop />
+
       <Routes>
         <Route path="/" element={<Home />} />
-        {/* <Route path="/book" element={<Book />} /> */}
+        <Route path="/book" element={<Book />} />
+        <Route path="/book/:categorySlug" element={<CategoryPage />} />
         <Route path="/team" element={<Team />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>
